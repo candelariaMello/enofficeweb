@@ -1,0 +1,11 @@
+/* Variables CSS comunes para todos los proyectos */
+:root {
+  /* Colores principales */
+  --color-primary: rgb(226, 113, 26);
+  --color-primary-dark: rgb(255, 128, 0);
+  --color-secondary: rgb(243, 244, 246);
+  --color-neutral: rgb(75, 85, 99);
+  
+}
+
+

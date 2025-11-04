@@ -1,0 +1,23 @@
+{
+  "name": "@enoffice/root",
+  "version": "1.0.0",
+  "private": true,
+  "description": "EnOffice Web - Monorepo con workspaces",
+  "workspaces": [
+    "_comunes",
+    "estadistica"
+  ],
+  "scripts": {
+    "dev:estadistica": "npm run dev --workspace=estadistica",
+    "dev:comunes": "echo 'Comunes no tiene dev server'",
+    "build:estadistica": "npm run build --workspace=estadistica",
+    "build:comunes": "echo 'Comunes se compila con los proyectos que lo usan'",
+    "install:all": "npm install",
+    "clean": "npm run clean --workspaces --if-present"
+  },
+  "devDependencies": {},
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=9.0.0"
+  }
+}
