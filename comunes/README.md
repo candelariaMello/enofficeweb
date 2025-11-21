@@ -1,11 +1,11 @@
-# Estructura de _comunes
+# Estructura de comunes
 
 Esta carpeta contiene todos los recursos compartidos entre proyectos (estadística, ventas, etc.).
 
 ## 📁 Estructura de carpetas
 
 ```
-_comunes/
+comunes/
 ├── assets/
 │   ├── logo.png                    # Logo compartido
 │   └── styles/
@@ -58,7 +58,7 @@ export default defineConfig({
   resolve: {
     alias: {
       '@': path.resolve(__dirname, './src'),
-      '@common': path.resolve(__dirname, '../_comunes')
+      '@common': path.resolve(__dirname, '../comunes')
     }
   }
 })
@@ -69,13 +69,13 @@ export default defineConfig({
 {
   "include": [
     "src/**/*",
-    "../_comunes/**/*.ts",
-    "../_comunes/**/*.vue"
+    "../comunes/**/*.ts",
+    "../comunes/**/*.vue"
   ],
   "compilerOptions": {
     "paths": {
       "@/*": ["./src/*"],
-      "@common/*": ["../_comunes/*"]
+      "@common/*": ["../comunes/*"]
     }
   }
 }
@@ -156,7 +156,7 @@ import NotFound from '@common/views/pages/NotFound.vue'
 
 ## 📝 Notas importantes
 
-- Los errores de TypeScript en `_comunes` son normales (no tiene package.json)
+- Los errores de TypeScript en `comunes` son normales (no tiene package.json)
 - Cada proyecto debe tener Font Awesome importado individualmente
 - Las rutas específicas del sidebar se deben personalizar por proyecto
 - Los servicios que usan API específicas deben adaptarse por proyecto

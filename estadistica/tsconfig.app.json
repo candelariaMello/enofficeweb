@@ -6,16 +6,16 @@
     "src/**/*.tsx",
     "src/**/*.vue",
     "src/**/*.css",
-    "../_comunes/**/*.ts",
-    "../_comunes/**/*.d.ts",
-    "../_comunes/**/*.vue"
+    "../comunes/**/*.ts",
+    "../comunes/**/*.d.ts",
+    "../comunes/**/*.vue"
   ],
   "compilerOptions": {
     "composite": true,
     "baseUrl": ".",
     "paths": {
       "@/*": ["./src/*"],
-      "@common/*": ["../_comunes/*"]
+      "@common/*": ["../comunes/*"]
     },
     "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.app.tsbuildinfo",
 

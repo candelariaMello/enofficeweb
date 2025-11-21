@@ -6,7 +6,7 @@ Este proyecto utiliza **npm workspaces** para gestionar múltiples aplicaciones 
 
 ```
 enofficeweb/
-├── _comunes/              # Librería compartida (@enoffice/comunes)
+├── comunes/              # Librería compartida (@enoffice/comunes)
 │   ├── components/        # Componentes reutilizables
 │   ├── layouts/          # Layouts compartidos
 │   ├── services/         # Servicios comunes (auth, API)
@@ -54,8 +54,8 @@ npm run build --workspace=estadistica
 # Agregar a estadística
 npm install vue-chartjs --workspace=estadistica
 
-# Agregar a _comunes
-npm install lodash --workspace=_comunes
+# Agregar a comunes
+npm install lodash --workspace=comunes
 ```
 
 #### Agregar dependencia a la raíz (dev deps compartidas)
@@ -107,8 +107,8 @@ import { formatDate } from '@common/utils/dates'
 - Instalación más rápida
 
 ### ✅ Sincronización automática
-- Cambios en `_comunes` se reflejan inmediatamente en `estadistica`
-- No necesitas rebuild de `_comunes`
+- Cambios en `comunes` se reflejan inmediatamente en `estadistica`
+- No necesitas rebuild de `comunes`
 - Hot reload funciona correctamente
 
 ### ✅ Type-safety completo
@@ -141,7 +141,7 @@ import { formatDate } from '@common/utils/dates'
 ```json
 {
   "workspaces": [
-    "_comunes",
+    "comunes",
     "estadistica",
     "ventas"
   ]
@@ -164,7 +164,7 @@ npm install --legacy-peer-deps
 ### Limpiar y reinstalar
 ```bash
 # Borrar node_modules de todos los workspaces
-rm -rf node_modules _comunes/node_modules estadistica/node_modules
+rm -rf node_modules comunes/node_modules estadistica/node_modules
 
 # Reinstalar
 npm install
@@ -172,14 +172,14 @@ npm install
 
 ### Problemas de TypeScript
 Si TypeScript no encuentra tipos de `@enoffice/comunes`:
-1. Verifica que `tsconfig.app.json` incluya `../_comunes/**/*.ts`
+1. Verifica que `tsconfig.app.json` incluya `../comunes/**/*.ts`
 2. Reinicia el servidor de TypeScript en tu IDE
 
 ## 📝 Notas importantes
 
 - **No instales dependencias directamente en los workspaces**: Usa siempre `--workspace=nombre`
 - **El archivo `.npmrc` es importante**: Mantiene `legacy-peer-deps=true` para evitar conflictos
-- **_comunes no tiene build**: Se compila junto con los proyectos que lo usan
+- **comunes no tiene build**: Se compila junto con los proyectos que lo usan
 - **Usa `@enoffice/comunes: "*"`**: El `*` indica que use la versión local del workspace
 
 ## 🔗 Referencias

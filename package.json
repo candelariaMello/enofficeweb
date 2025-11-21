@@ -4,8 +4,10 @@
   "private": true,
   "description": "EnOffice Web - Monorepo con workspaces",
   "workspaces": [
-    "_comunes",
-    "estadistica"
+    "comunes",
+    "estadistica",
+    "pedidos",
+    "prueba"
   ],
   "scripts": {
     "dev:estadistica": "npm run dev --workspace=estadistica",

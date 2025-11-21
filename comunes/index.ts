@@ -1,4 +1,4 @@
-// Exportaciones principales de _comunes
+// Exportaciones principales de comunes
 
 // Componentes base
 export * from './components/base'
