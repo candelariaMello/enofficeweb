@@ -1,22 +1,33 @@
 <template>
-  <div class="min-h-screen flex items-center justify-center bg-neutral-light px-4">
-    <div class="max-w-md w-full bg-white p-4 sm:p-8 rounded-lg shadow-lg">
-      <!-- Logo y encabezado -->
-      <div class="text-center">
-        <img 
-          src="@common/assets/images/logo/logo_large.png" 
-          alt="Logo" 
-          class="h-16 w-auto mx-auto"
-        />
-        <h2 class="mt-6 text-lg font-semibold text-neutral-dark">
-          Iniciar Sesión
-        </h2>
+  <div class="min-h-screen flex items-center justify-center relative overflow-hidden bg-gradient-to-br from-primary to-primary-600 px-4">
+    <div class="absolute inset-0 overflow-hidden pointer-events-none">
+      <div class="absolute -top-32 -right-32 w-96 h-96 rounded-full bg-white/5"></div>
+      <div class="absolute -bottom-24 -left-24 w-80 h-80 rounded-full bg-white/5"></div>
+    </div>
+
+    <div class="relative z-10 w-full max-w-md bg-white rounded-2xl p-10 shadow-hard sm:p-8">
+      <div class="text-center mb-8">
+        <div class="h-24 flex items-center justify-center mb-4">
+          <img 
+            src="@common/assets/images/logo/enseiBackground.png" 
+            alt="Logo" 
+            class="h-40 w-auto object-contain"
+          />        
+        </div>
+        
+        <h1 class="text-3xl font-bold text-primary mb-3">
+          ENSEI SOFTWARE
+        </h1>
+        
+        <div class="w-full h-0.5 bg-primary mb-3"></div>
+        
+        <p class="text-neutral-dark text-sm">
+          Sistema de Gestión Financiera
+        </p>
       </div>
 
-      <!-- Formulario -->
-      <form class="mt-8 space-y-6" @submit.prevent="handleLogin">
-        <div class="space-y-4">
-          <!-- Campo Usuario -->
+      <form class="space-y-5" @submit.prevent="handleLogin">
+        <div>
           <BaseInput
             v-model="username"
             label="Usuario"
@@ -24,27 +35,27 @@
             icon="fas fa-user"
             placeholder="Ingrese su usuario"
           />
+        </div>
 
-          <!-- Campo Contraseña -->
+        <div>
           <BaseInput
             v-model="password"
             label="Contraseña"
             type="password"
             required
             icon="fas fa-lock"
-            placeholder="Ingrese su contraseña"
+            placeholder="••••••••"
           />
         </div>
 
-        <!-- Botón de envío -->
         <BaseButton
           type="submit"
-          class="w-full"
+          class="w-full mt-6"
           size="lg"
           :disabled="!username || !password"
           :loading="isLoading"
         >
-          {{ isLoading ? 'Iniciando sesión...' : 'Iniciar sesión' }}
+          Iniciar Sesión
         </BaseButton>        
       </form>
     </div>

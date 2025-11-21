@@ -1,19 +1,9 @@
-@import "tailwindcss";
-
-/* Importar estilos comunes */
-@import '@common/assets/styles/variables.css';
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-
 @layer components {
   .btn-primary {
-    @apply bg-[var(--color-primary)] text-white py-2 px-4 rounded-md shadow hover:bg-[var(--color-primary-dark)] focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[var(--color-primary)] transition-all;
-  }
-
-  .btn-primary:disabled {
-    @apply opacity-50 cursor-not-allowed;
+    @apply bg-primary text-white py-2 px-4 rounded-md shadow hover:bg-primary-600 transition-colors;
   }
 }

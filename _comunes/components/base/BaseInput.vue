@@ -9,10 +9,11 @@
           :type="type"
           :value="modelValue"
           @input="handleInput"             
-          class="block w-full pl-3 pr-10 py-2 text-base border border-gray-300 focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)] focus:border-[var(--color-primary)] sm:text-sm rounded-md"
+          class="block w-full pr-10 py-2 text-base border border-gray-300 focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)] focus:border-[var(--color-primary)] sm:text-sm rounded-md"
           :class="{ 
             'border-red-300': error,
-            'pl-10': icon,
+            'pl-3': !icon,
+            'pl-11': icon,
             'pr-10': clearable || $slots.append
           }"
           :placeholder="placeholder"

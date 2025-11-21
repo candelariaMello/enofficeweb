@@ -3,9 +3,9 @@
     :type="type"
     :title="title"
     :disabled="disabled || loading"
-    :style="variantStyles[variant]"
     :class="[
-      'inline-flex items-center justify-center rounded-md border font-medium shadow-sm focus:outline-none focus:ring-2 focus:ring-offset-2 sm:text-sm transition-all duration-200',
+      'inline-flex items-center justify-center rounded-md border font-medium shadow-sm focus:outline-none focus:ring-2 focus:ring-offset-2 transition-all duration-200',
+      variantClasses[variant],
       sizeClasses[size],
       { 'opacity-75 cursor-not-allowed': disabled || loading }
     ]"
@@ -39,29 +39,11 @@ withDefaults(defineProps<Props>(), {
   loading: false
 });
 
-// Usando estilos inline para garantizar que se apliquen
-const variantStyles = {
-  primary: {
-    backgroundColor: 'rgb(226, 113, 26)',
-    color: 'white',
-    borderColor: 'transparent'
-  },
-  secondary: {
-    backgroundColor: 'white',
-    color: 'rgb(55, 65, 81)',
-    borderColor: 'rgb(209, 213, 219)'
-  },
-  danger: {
-    backgroundColor: 'rgb(220, 38, 38)',
-    color: 'white',
-    borderColor: 'transparent'
-  },
-  link: {
-    backgroundColor: 'transparent',
-    color: 'rgb(226, 113, 26)',
-    borderColor: 'transparent',
-    boxShadow: 'none'
-  }
+const variantClasses = {
+  primary: 'bg-primary text-white border-transparent hover:bg-primary-600 focus:ring-primary',
+  secondary: 'bg-white text-neutral-dark border-gray-300 hover:bg-neutral-light focus:ring-primary',
+  danger: 'bg-danger text-white border-transparent hover:bg-red-700 focus:ring-danger',
+  link: 'bg-transparent text-primary border-transparent shadow-none hover:text-primary-600 focus:ring-primary'
 };
 
 const sizeClasses = {
